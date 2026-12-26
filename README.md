@@ -25,3 +25,7 @@ test command use ESX notifications.
 | `Config.TestCommand` | enables `/lighttest 0`, `1`, `2` to switch modes in game, only on your own screen |
 
 The setting applies to all vehicles, including police cars and ambulances. It cannot be set per vehicle or per light.
+
+## License
+
+[MIT](LICENSE)
