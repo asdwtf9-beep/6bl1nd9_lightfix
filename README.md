@@ -1,4 +1,4 @@
-# 6bl1nd9_lightfix 2.2.0
+# 6bl1nd9_lightfix 2.2.1
 
 Hides the floating light dots (coronas) in front of vehicle lights, on every addon and vanilla vehicle at once.
 It does not edit any vehicle files, and new vehicles need no extra setup.
@@ -12,8 +12,7 @@ player joins and has no loop. Stopping the resource restores the original look.
 2. Add `ensure 6bl1nd9_lightfix` to your `server.cfg`.
 3. Restart the server.
 
-Tested in game on a GTA V Legacy client (build 3258), in `all` mode. No dependencies; only the messages of the optional
-test command use ESX notifications.
+Tested in game on a GTA V Legacy client (build 3258), in `all` mode. No dependencies.
 
 ## Configuration (`config.lua`)
 

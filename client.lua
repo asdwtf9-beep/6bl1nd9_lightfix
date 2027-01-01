@@ -1,4 +1,4 @@
--- Overrides values from the game's visualsettings.dat. An override lasts until the resource stops, so no loop is needed.
+-- Overrides values from the game's visualsettings.dat. An override lasts until it is changed back, so no loop is needed.
 local MODES = {
     off = {},
     vehicles = {
@@ -49,12 +49,21 @@ CreateThread(function()
     applyMode(mode)
 end)
 
+AddEventHandler('onClientResourceStop', function(resource)
+    if resource == GetCurrentResourceName() then applyMode('off') end
+end)
+
 if Config.TestCommand then
+    local function notify(text)
+        BeginTextCommandThefeedPost('STRING')
+        AddTextComponentSubstringPlayerName(text)
+        EndTextCommandThefeedPostTicker(false, false)
+    end
     local BY_NUMBER = { ['0'] = 'off', ['1'] = 'vehicles', ['2'] = 'all' }
     RegisterCommand('lighttest', function(_, args)
         local mode = BY_NUMBER[args[1] or '']
-        if not mode then return TriggerEvent('esx:showNotification', 'Usage: /lighttest 0, 1 or 2') end
+        if not mode then return notify('Usage: /lighttest 0, 1 or 2') end
         applyMode(mode)
-        TriggerEvent('esx:showNotification', ('Light test: %s'):format(mode))
+        notify(('Light test: %s'):format(mode))
     end, false)
 end
